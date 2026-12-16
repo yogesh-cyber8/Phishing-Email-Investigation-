@@ -1,0 +1,27 @@
+
+### Query 01 – Email Records Overview
+
+**SPL Query:**
+```spl
+source="phishing_email_dataset (1).csv"
+| table Email_ID Timestamp Sender Receiver Subject URL Attachment Priority Analyst_Notes
+```
+
+**Purpose:**
+
+This query retrieves email records from the specified CSV source and displays important email fields in a structured table for phishing email investigation.
+
+### Query 02 – Sender Email Analysis
+
+**SPL Query:**
+
+```spl
+source="phishing_email_dataset (1).csv"
+| rex field=_raw "(?<Email_ID>[^,]+),(?<Timestamp>[^,]+),(?<Sender>[^,]+),(?<Receiver>[^,]+),(?<Subject>[^,]+),(?<URL>[^,]+),(?<Attachment>[^,]+),(?<Priority>[^,]+),(?<Analyst_Notes>.*)$"
+| stats count by Sender
+| sort -count
+```
+
+**Purpose:**
+
+This query extracts email fields from raw email records, counts the number of emails sent by each sender, and sorts the results in descending order. It helps identify email senders and analyze their email activity during phishing investigation.
